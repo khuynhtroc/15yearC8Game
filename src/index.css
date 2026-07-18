@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Lora:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", "Lora", Georgia, serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --color-brand-bg: #FDFBF7;
+  --color-brand-dark: #1A1A1A;
+  --color-brand-green: #2D4F3C;
+  --color-brand-orange: #D46A43;
+  --color-brand-cream: #F5EFEB;
+  --color-brand-cream-dark: #E6DFD3;
+}
+
+/* Custom glow animations and utilities */
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 15px rgba(212, 106, 67, 0.4);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px rgba(212, 106, 67, 0.7);
+  }
+}
+
+/* Hide scrollbars globally */
+html, body {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.animate-gift-glow {
+  animation: pulse-glow 2s infinite ease-in-out;
+}
+
+@keyframes custom-blink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.15;
+    transform: scale(0.85);
+  }
+}
+
+.animate-custom-blink {
+  animation: custom-blink 0.55s infinite ease-in-out;
+}
+
+@media (hover: none) {
+  .custom-mouse-follower {
+    display: none !important;
+  }
+}

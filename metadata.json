@@ -1,0 +1,6 @@
+{
+  "name": "Minigame Họp Lớp 12C8",
+  "description": "Landing page minigame khui quà bí mật và trò chơi đoán thành viên lớp 12C8 niên khóa 2008-2011",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
