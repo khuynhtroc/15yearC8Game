@@ -473,6 +473,22 @@ export default function App() {
     setSelectedPenaltyIndex(null);
   };
 
+  const getGameImagePath = (name: string): string => {
+    const normalized = name
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .replace(/Đ/g, 'D');
+    
+    const parts = normalized.split(/\s+/);
+    const camelCaseName = parts.map(part => {
+      if (!part) return '';
+      return part.charAt(0).toUpperCase() + part.slice(1).toLowerCase();
+    }).join('');
+    
+    return `${(import.meta as any).env.BASE_URL}game/${camelCaseName}.jpg`;
+  };
+
   // Helper to get stylized profile avatar (with image path and robust SVG vector fallback)
   const getAvatarSvg = (classmate: Classmate) => {
     const seed = classmate.id * 17;
@@ -540,7 +556,7 @@ export default function App() {
     return (
       <div className="w-full h-full rounded-full relative overflow-hidden bg-brand-cream/40">
         <img
-          src={classmate.avatarUrl || `/images/${classmate.id}.jpg`}
+          src={classmate.avatarUrl || getGameImagePath(classmate.name)}
           alt={classmate.name}
           className="w-full h-full rounded-full object-cover absolute inset-0 z-10"
           onError={(e) => {
